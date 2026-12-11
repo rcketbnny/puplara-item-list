@@ -816,17 +816,25 @@
         );
       });
 
-      if (sortState.column) {
+      const statusOrder = { available: 0, reserved: 1, sold: 2 };
+      filtered = [...filtered].sort((a, b) => {
+        if (a.id === 'M001') return b.id === 'M001' ? 0 : -1;
+        if (b.id === 'M001') return 1;
+
+        const statusA = (a.status || '').trim().toLowerCase();
+        const statusB = (b.status || '').trim().toLowerCase();
+        const statusDiff = (statusOrder[statusA] ?? 3) - (statusOrder[statusB] ?? 3);
+        if (statusDiff) return statusDiff;
+        if (!sortState.column) return 0;
+
         const dir = sortState.direction === 'asc' ? 1 : -1;
-        filtered = [...filtered].sort((a, b) => {
-          if (sortState.column === 'zeny' || sortState.column === 'thb') {
-            return (Number(a[sortState.column]) - Number(b[sortState.column])) * dir;
-          }
-          const valA = String(a[sortState.column] || '').toLowerCase();
-          const valB = String(b[sortState.column] || '').toLowerCase();
-          return valA.localeCompare(valB, 'th') * dir;
-        });
-      }
+        if (sortState.column === 'zeny' || sortState.column === 'thb') {
+          return (Number(a[sortState.column]) - Number(b[sortState.column])) * dir;
+        }
+        const valA = String(a[sortState.column] || '').toLowerCase();
+        const valB = String(b[sortState.column] || '').toLowerCase();
+        return valA.localeCompare(valB, 'th') * dir;
+      });
 
       itemCountLabel.textContent = `Showing ${filtered.length} of ${items.length} items`;
 
