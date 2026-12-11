@@ -153,7 +153,7 @@
       <!-- Right: Secondary Utility Buttons -->
       <div class="flex flex-wrap items-center gap-2">
         <span id="itemCountLabel" class="text-xs text-[#8b929e] mr-1 hidden lg:inline">
-          Showing 41 of 41 items
+          Loading items...
         </span>
         <button
           type="button"
@@ -183,7 +183,7 @@
         <button
           type="button"
           id="resetBtn"
-          title="Restore original Excel data"
+          title="Restore published CSV data"
           class="hidden items-center gap-1.5 h-[38px] px-3 text-xs font-medium text-[#8b929e] hover:text-rose-300 bg-[#14161a] hover:bg-[#1c1f26] border border-[#262a33] rounded-lg transition-colors cursor-pointer"
         >
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -462,62 +462,17 @@
   </div>
 
   <script>
-    /**
-     * Exact 41-item baseline dataset from rcketbnny.xlsx
-     */
-    const DEFAULT_ITEMS = [
-      { id: "S001", category: "Stone", item: "Stacking", details: "Rare (+5)", quantity: 3, zeny: 350, thb: 210, status: "", remarks: "" },
-      { id: "S002", category: "Stone", item: "Blood Rite", details: "Rare (+5)", quantity: 3, zeny: 250, thb: 150, status: "", remarks: "" },
-      { id: "S003", category: "Stone", item: "Fervor", details: "Rare (+5)", quantity: 1, zeny: 150, thb: 90, status: "", remarks: "" },
-      { id: "S004", category: "Stone", item: "Warding", details: "Rare (+5)", quantity: 1, zeny: 150, thb: 90, status: "", remarks: "" },
-      { id: "S005", category: "Stone", item: "Crushing Blow (T)", details: "แปรผัน Rare (+5)", quantity: 1, zeny: 400, thb: 240, status: "", remarks: "" },
-      { id: "S006", category: "Stone", item: "Cleave", details: "Rare (+5)", quantity: 1, zeny: 150, thb: 90, status: "", remarks: "" },
-      { id: "S007", category: "Stone", item: "Cleave (T)", details: "แปรผัน Epic (+5)", quantity: 1, zeny: 1200, thb: 720, status: "", remarks: "" },
-      { id: "S008", category: "Stone", item: "Multi Strike", details: "Rare (+5)", quantity: 1, zeny: 200, thb: 120, status: "", remarks: "" },
-      { id: "S009", category: "Stone", item: "Multi Strike (Lv.7)", details: "Epic (+5) \nCD5% + DMG15%", quantity: 1, zeny: 1200, thb: 720, status: "", remarks: "" },
-      { id: "S010", category: "Stone", item: "Mirage", details: "Epic (+5)", quantity: 1, zeny: 1100, thb: 660, status: "", remarks: "" },
-      { id: "S011", category: "Stone", item: "Rejuvenation", details: "Rare (+5)", quantity: 1, zeny: 230, thb: 138, status: "", remarks: "" },
-      { id: "S012", category: "Stone", item: "Guardian Ward", details: "Rare (+5)", quantity: 1, zeny: 150, thb: 90, status: "", remarks: "" },
-      { id: "S013", category: "Stone", item: "Mending", details: "Rare (+5)", quantity: 1, zeny: 150, thb: 90, status: "", remarks: "" },
-      { id: "E001", category: "Equipment", item: "Imperial Set +7", details: "MDEF", quantity: 1, zeny: 650, thb: 390, status: "", remarks: "" },
-      { id: "E002", category: "Equipment", item: "Agility Gloves +7", details: "CRIT +1 (ออฟทอง)", quantity: 1, zeny: 250, thb: 150, status: "", remarks: "" },
-      { id: "E003", category: "Equipment", item: "Rimeheart Tusk [1]", details: "", quantity: 1, zeny: 650, thb: 390, status: "", remarks: "" },
-      { id: "E004", category: "Equipment", item: "Adamantide [1]", details: "", quantity: 1, zeny: 400, thb: 240, status: "", remarks: "" },
-      { id: "E005", category: "Equipment", item: "Gale Strider Pants +7", details: "", quantity: 1, zeny: 200, thb: 120, status: "", remarks: "" },
-      { id: "E006", category: "Equipment", item: "Ember Grin +7", details: "MDEF24\n+9 VIT DEX INT\n+5 AGI\n-5% Cast", quantity: 1, zeny: 350, thb: 210, status: "", remarks: "" },
-      { id: "E007", category: "Equipment", item: "Warden Shield +9", details: "-10% Medium Size\nMDEF16 Block6 Reduc10", quantity: 1, zeny: 140, thb: 84, status: "", remarks: "" },
-      { id: "E008", category: "Equipment", item: "Bonecrusher +10 [3]", details: "CRI DMG+30% \nMelee +16%\nASPD 6\nCRIT 1 (ออฟทอง)\nINT8 VIT6 LUK6", quantity: 1, zeny: 500, thb: 300, status: "", remarks: "" },
-      { id: "E009", category: "Equipment", item: "Executioner Mask +7", details: "ASPD2 \nCRI DMG +9%", quantity: 1, zeny: 550, thb: 330, status: "", remarks: "" },
-      { id: "E010", category: "Equipment", item: "Devil Horn +7", details: "ASPD2 \nMelee +5%", quantity: 1, zeny: 550, thb: 330, status: "", remarks: "" },
-      { id: "E011", category: "Equipment", item: "Peco [1]", details: "MDEF24 \nMovespeed +9\nINT8 LUK9\nBlock7 Reduc14", quantity: 1, zeny: 1000, thb: 600, status: "", remarks: "" },
-      { id: "E012", category: "Equipment", item: "Stormbrow Cap +10 [1]", details: "หมวกกรมอุตุ", quantity: 1, zeny: 900, thb: 540, status: "", remarks: "" },
-      { id: "F001", category: "Costume", item: "Frost King Horns", details: "", quantity: 1, zeny: 180, thb: 108, status: "", remarks: "" },
-      { id: "F002", category: "Costume", item: "Summer Monk", details: "", quantity: 1, zeny: 600, thb: 360, status: "", remarks: "" },
-      { id: "F003", category: "Costume", item: "Summer Priest", details: "", quantity: 1, zeny: 900, thb: 540, status: "", remarks: "" },
-      { id: "F004", category: "Costume", item: "Moonlit River Wings", details: "", quantity: 1, zeny: 350, thb: 210, status: "", remarks: "" },
-      { id: "C001", category: "Card", item: "Phantom Rider 5*", details: "Boss/MVP +32.5%", quantity: 1, zeny: 50, thb: 30, status: "", remarks: "" },
-      { id: "C002", category: "Card", item: "Lava Salamader 5*", details: "HP+13% SP+13%", quantity: 1, zeny: 50, thb: 30, status: "", remarks: "" },
-      { id: "C003", category: "Card", item: "Thunder Ram 5*", details: "Wind damage -39%", quantity: 1, zeny: 50, thb: 30, status: "", remarks: "" },
-      { id: "C004", category: "Card", item: "Dragonbone Knight 5*", details: "Damage from dragon -26%", quantity: 1, zeny: 50, thb: 30, status: "", remarks: "" },
-      { id: "C005", category: "Card", item: "Mirrorshell Crab 5*", details: "Damage from fish -26%", quantity: 1, zeny: 50, thb: 30, status: "", remarks: "" },
-      { id: "C006", category: "Card", item: "Gargoyle 5*", details: "CRI+6 CRIdamage +13%", quantity: 3, zeny: 50, thb: 30, status: "", remarks: "" },
-      { id: "C007", category: "Card", item: "Inferno Lord 5*", details: "Fire damage -39%", quantity: 1, zeny: 50, thb: 30, status: "", remarks: "" },
-      { id: "C008", category: "Card", item: "Barkrune Bear 5*", details: "Pdmg from brute -19.5%", quantity: 1, zeny: 50, thb: 30, status: "", remarks: "" },
-      { id: "C009", category: "Card", item: "Night Treant Warden 10*", details: "", quantity: 1, zeny: 500, thb: 300, status: "", remarks: "" },
-      { id: "L001", category: "Level Gem", item: "Asura 15 Set", details: "+2 +2 +1", quantity: 1, zeny: 900, thb: 540, status: "", remarks: "" },
-      { id: "L002", category: "Level Gem", item: "Palm 15 Set", details: "+2 +2 +1", quantity: 1, zeny: 400, thb: 240, status: "", remarks: "" },
-      { id: "L003", category: "Level Gem", item: "Spirit 12", details: "+2", quantity: 1, zeny: 500, thb: 300, status: "", remarks: "" }
-    ];
-
-    const STORAGE_KEY = 'rcketbnny_price_list_v1';
+    const STORAGE_KEY = 'rcketbnny_price_list_v2';
     const RATE = 0.6;
     const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
 
     // Application State
     let items = [];
+    let publishedItems = [];
+    let publishedCsv = '';
     let searchQuery = '';
     let selectedCategory = 'ALL';
-    let sortState = { column: null, direction: 'asc' }; // null = original Excel order
+    let sortState = { column: null, direction: 'asc' }; // null = published CSV order
     let editingItemId = null;
     let confirmCallback = null;
 
@@ -572,31 +527,105 @@
     const toastText = document.getElementById('toastText');
     let toastTimeout = null;
 
+    function parseCsv(text) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+      const csv = text.replace(/^\uFEFF/, '');
+
+      for (let i = 0; i < csv.length; i++) {
+        const char = csv[i];
+        if (inQuotes) {
+          if (char === '"' && csv[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else if (char === '"') {
+            inQuotes = false;
+          } else {
+            field += char;
+          }
+        } else if (char === '"') {
+          inQuotes = true;
+        } else if (char === ',') {
+          row.push(field);
+          field = '';
+        } else if (char === '\n' || char === '\r') {
+          row.push(field);
+          if (row.some(value => value.trim())) rows.push(row);
+          row = [];
+          field = '';
+          if (char === '\r' && csv[i + 1] === '\n') i++;
+        } else {
+          field += char;
+        }
+      }
+
+      if (inQuotes) throw new Error('The published CSV has an unclosed quoted field.');
+      if (field.length || row.length) {
+        row.push(field);
+        if (row.some(value => value.trim())) rows.push(row);
+      }
+
+      const headers = rows.shift();
+      const requiredHeaders = ['ID', 'Category', 'Item', 'Details', 'Quantity', 'Zeny (M)', 'THB (0.6)', 'Status', 'Remarks'];
+      if (!headers || requiredHeaders.some(header => !headers.includes(header))) {
+        throw new Error('The published CSV is missing one or more required columns.');
+      }
+
+      return rows.map(values => {
+        const record = Object.fromEntries(headers.map((header, index) => [header, values[index] || '']));
+        const quantity = Number(record['Quantity']);
+        const zeny = Number(record['Zeny (M)']);
+        const thb = Number(record['THB (0.6)']);
+        if (!record.ID || !record.Item || !Number.isFinite(quantity) || !Number.isFinite(zeny) || !Number.isFinite(thb)) {
+          throw new Error('The published CSV contains a row with invalid item data.');
+        }
+        return {
+          id: record.ID,
+          category: record.Category,
+          item: record.Item,
+          details: record.Details,
+          quantity,
+          zeny,
+          thb,
+          status: record.Status,
+          remarks: record.Remarks
+        };
+      });
+    }
+
     /**
-     * Load items from localStorage or fall back to DEFAULT_ITEMS
+     * Load the published CSV; only admin edits are kept in this browser.
      */
-    function loadItems() {
+    async function loadItems() {
+      const response = await fetch('items.csv', { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Could not load items.csv (${response.status}).`);
+      publishedCsv = await response.text();
+      publishedItems = parseCsv(publishedCsv);
+      items = JSON.parse(JSON.stringify(publishedItems));
+
+      if (!isAdmin) return;
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            items = parsed;
-            return;
+          if (parsed.sourceCsv === publishedCsv && Array.isArray(parsed.items)) {
+            items = parsed.items;
           }
         }
       } catch (err) {
         console.warn('Failed to load from localStorage:', err);
       }
-      items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
     }
 
     /**
      * Persist current items to localStorage
      */
     function saveItems() {
+      if (!isAdmin) return;
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ sourceCsv: publishedCsv, items }));
       } catch (err) {
         console.warn('Failed to save to localStorage:', err);
       }
@@ -1033,20 +1062,20 @@
       );
     });
 
-    // Reset to Original Excel Baseline
+    // Reset to the published CSV
     resetBtn.addEventListener('click', () => {
       openConfirmModal(
-        'Reset to Default Excel Data',
-        'This will restore all 41 original items from rcketbnny.xlsx and discard any custom edits or added items.',
+        'Reset to Published List',
+        'This will restore the latest published CSV and discard any local edits.',
         () => {
-          items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+          items = JSON.parse(JSON.stringify(publishedItems));
           saveItems();
           sortState = { column: null, direction: 'asc' };
           updateSortIcons();
           populateCategories();
           renderTable();
           closeConfirmModal();
-          showToast('Restored original 41 items');
+          showToast('Restored published item list');
         }
       );
     });
@@ -1081,9 +1110,16 @@
     });
 
     // Initialize Application
-    loadItems();
-    populateCategories();
-    renderTable();
+    loadItems()
+      .then(() => {
+        populateCategories();
+        renderTable();
+      })
+      .catch(err => {
+        console.error('Failed to initialize item list:', err);
+        emptyState.innerHTML = '<p class="text-sm font-medium text-gray-300">Unable to load item list</p><p class="mt-1 text-xs text-[#8b929e]">Please refresh later or contact the site owner.</p>';
+        emptyState.classList.remove('hidden');
+      });
   </script>
 </body>
 </html>
