@@ -157,6 +157,9 @@
             class="custom-select w-full h-[40px] pl-3.5 pr-9 bg-[#14161a] text-sm text-gray-200 border border-[#262a33] rounded-lg focus:outline-none focus:border-[#4b5563] transition-colors cursor-pointer"
           >
             <option value="ALL">All statuses</option>
+            <option value="available" selected>Available (left)</option>
+            <option value="reserved">Reserved</option>
+            <option value="sold">Sold</option>
           </select>
         </div>
       </div>
@@ -483,7 +486,7 @@
     let publishedCsv = '';
     let searchQuery = '';
     let selectedCategory = 'ALL';
-    let selectedStatus = 'ALL';
+    let selectedStatus = 'available';
     let sortState = { column: null, direction: 'asc' }; // null = published CSV order
     let editingItemId = null;
     let confirmCallback = null;
@@ -715,7 +718,7 @@
     function populateStatuses() {
       const currentVal = statusSelect.value;
       const statuses = new Map([
-        ['available', 'Available'],
+        ['available', 'Available (left)'],
         ['reserved', 'Reserved'],
         ['sold', 'Sold']
       ]);
