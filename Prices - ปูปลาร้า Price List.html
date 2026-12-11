@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prices - ปูปลาร้า</title>
+  <!-- Google Fonts: Inter & Noto Sans Thai for crisp bilingual rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Thai', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0b0c0e',
+            surface: '#111215',
+            surfaceHover: '#16181d',
+            inputBg: '#14161a',
+            borderDark: '#1f2228',
+            borderInput: '#262a33',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0c0e;
+      color: #f3f4f6;
+      font-family: 'Inter', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom sleek scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0c0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262a33;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #373d4a;
+    }
+
+    /* Custom Select Arrow */
+    select.custom-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.85rem center;
+      background-size: 1rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0b0c0e] text-[#f3f4f6] selection:bg-indigo-500/30 selection:text-white">
+
+  <!-- Main Container -->
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-7 sm:py-9">
+
+    <!-- Header Section -->
+    <header class="mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+        <div>
+          <h1 class="text-[26px] sm:text-[28px] font-bold tracking-tight text-white leading-tight">
+            Prices
+          </h1>
+          <p class="mt-3 text-[15px] font-semibold text-white">
+            Seller: <span class="text-white">ปูปลาร้า</span>
+          </p>
+          <div class="mt-1 flex flex-wrap items-center gap-2 text-[14px] text-[#b0b5be]">
+            <span>K-BANK: <strong class="font-medium text-[#d1d5db]">5742172459</strong> (อัฑฒชา)</span>
+            <button
+              type="button"
+              id="copyBankBtn"
+              title="Copy account number"
+              class="inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium text-[#9ca3af] hover:text-white bg-[#14161a] hover:bg-[#1d2026] border border-[#262a33] rounded-md transition-colors cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <p class="mt-1.5 text-[13.5px] text-[#8b929e]">
+            ราคาทั้งหมดอาจะมีการปรับเปลี่ยนไปตามแต่ละวัน ก่อนตัดสินใจซื้อเช็คราคากับผู้ขายอีกครั้ง
+          </p>
+        </div>
+
+        <!-- Subtle Rate Badge -->
+        <div class="self-start inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#111215] border border-[#1f2228] text-xs text-[#9ca3af]">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Rate: <strong class="text-gray-200 font-medium">0.6 THB</strong> / 1M Zeny</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Controls Bar -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+      <!-- Left: Search + Category Filter -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-[300px]">
+          <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[#6b7280]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search items..."
+            autocomplete="off"
+            class="w-full h-[40px] pl-10 pr-8 bg-[#14161a] text-sm text-white placeholder-[#6b7280] border border-[#262a33] rounded-lg focus:outline-none focus:border-[#4b5563] transition-colors"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            title="Clear search"
+            class="hidden absolute inset-y-0 right-2.5 items-center text-[#6b7280] hover:text-gray-300 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Category Dropdown -->
+        <div class="w-full sm:w-[195px]">
+          <select
+            id="categorySelect"
+            aria-label="Filter by category"
+            class="custom-select w-full h-[40px] pl-3.5 pr-9 bg-[#14161a] text-sm text-gray-200 border border-[#262a33] rounded-lg focus:outline-none focus:border-[#4b5563] transition-colors cursor-pointer"
+          >
+            <option value="ALL">All categories</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Right: Secondary Utility Buttons -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="itemCountLabel" class="text-xs text-[#8b929e] mr-1 hidden lg:inline">
+          Showing 41 of 41 items
+        </span>
+        <button
+          type="button"
+          id="addItemBtn"
+          class="inline-flex items-center gap-1.5 h-[38px] px-3.5 text-xs font-medium text-white bg-[#1a1d24] hover:bg-[#232730] border border-[#2e333e] rounded-lg transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span>Add Item</span>
+        </button>
+
+        <button
+          type="button"
+          id="exportCsvBtn"
+          title="Export current list to CSV"
+          class="inline-flex items-center gap-1.5 h-[38px] px-3 text-xs font-medium text-[#b0b5be] hover:text-white bg-[#14161a] hover:bg-[#1c1f26] border border-[#262a33] rounded-lg transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export CSV</span>
+        </button>
+
+        <button
+          type="button"
+          id="resetBtn"
+          title="Restore original Excel data"
+          class="inline-flex items-center gap-1.5 h-[38px] px-3 text-xs font-medium text-[#8b929e] hover:text-rose-300 bg-[#14161a] hover:bg-[#1c1f26] border border-[#262a33] rounded-lg transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="bg-[#111215] border border-[#1f2228] rounded-xl overflow-hidden shadow-2xl shadow-black/40">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[#1f2228] bg-[#131519] text-[12.5px] font-medium text-[#9ca3af] select-none">
+              <th
+                data-sort="item"
+                class="sortable-th py-3.5 pl-5 pr-4 cursor-pointer hover:text-white transition-colors w-[44%] min-w-[230px]"
+              >
+                <div class="inline-flex items-center gap-1.5">
+                  <span>Item</span>
+                  <span class="sort-icon text-[#6b7280]" data-col="item">↕</span>
+                </div>
+              </th>
+              <th
+                data-sort="category"
+                class="sortable-th py-3.5 px-4 cursor-pointer hover:text-white transition-colors w-[16%] min-w-[120px]"
+              >
+                <div class="inline-flex items-center gap-1.5">
+                  <span>Category</span>
+                  <span class="sort-icon text-[#6b7280]" data-col="category">↕</span>
+                </div>
+              </th>
+              <th
+                data-sort="zeny"
+                class="sortable-th py-3.5 px-4 cursor-pointer hover:text-white transition-colors w-[14%] min-w-[110px]"
+              >
+                <div class="inline-flex items-center gap-1.5">
+                  <span>Zeny</span>
+                  <span class="sort-icon text-[#6b7280]" data-col="zeny">↕</span>
+                </div>
+              </th>
+              <th
+                data-sort="thb"
+                class="sortable-th py-3.5 px-4 cursor-pointer hover:text-white transition-colors w-[13%] min-w-[110px]"
+              >
+                <div class="inline-flex items-center gap-1.5">
+                  <span>THB (0.6)</span>
+                  <span class="sort-icon text-[#6b7280]" data-col="thb">↕</span>
+                </div>
+              </th>
+              <th class="py-3.5 px-4 w-[8%] min-w-[90px]">
+                <span>Status</span>
+              </th>
+              <th class="py-3.5 pl-4 pr-6 text-right w-[5%] min-w-[70px]">
+                <span class="sr-only">Actions</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="priceTableBody" class="divide-y divide-[#1f2228] text-sm">
+            <!-- Rows injected dynamically via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden py-14 px-4 text-center">
+        <p class="text-sm font-medium text-gray-300">No matching items found</p>
+        <p class="mt-1 text-xs text-[#8b929e]">Try adjusting your search query or clearing the category filter.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit / Add Item Modal -->
+  <div
+    id="itemModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="w-full max-w-lg bg-[#13151a] border border-[#262a33] rounded-xl shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-[#1f2228]">
+        <div>
+          <h2 id="modalTitle" class="text-base font-semibold text-white">Edit Item</h2>
+          <p id="modalSubtitle" class="text-xs text-[#8b929e] mt-0.5">ID: S001</p>
+        </div>
+        <button
+          type="button"
+          id="closeModalBtn"
+          class="p-1.5 text-[#8b929e] hover:text-white rounded-lg hover:bg-[#1e2129] transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Form -->
+      <form id="itemForm" class="p-6 space-y-4">
+        <input type="hidden" id="fieldId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label for="fieldName" class="block text-xs font-medium text-[#b0b5be] mb-1.5">Item Name *</label>
+            <input
+              type="text"
+              id="fieldName"
+              required
+              placeholder="e.g., Multi Strike (Lv.7)"
+              class="w-full h-[38px] px-3 bg-[#0e1013] text-sm text-white border border-[#262a33] rounded-lg focus:outline-none focus:border-[#4b5563]"
+            />
+          </div>
+
+          <div>
+            <label for="fieldCategory" class="block text-xs font-medium text-[#b0b5be] mb-1.5">Category *</label>
+            <select
+              id="fieldCategory"
+              class="custom-select w-full h-[38px] px-3 pr-8 bg-[#0e1013] text-sm text-white border border-[#262a33] rounded-lg focus:outline-none focus:border-[#4b5563]"
+            >
+              <option value="Stone">Stone</option>
+              <option value="Equipment">Equipment</option>
+              <option value="Costume">Costume</option>
+              <option value="Card">Card</option>
+              <option value="Level Gem">Level Gem</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="fieldDetails" class="block text-xs font-medium text-[#b0b5be] mb-1.5">
+            Details / Stats <span class="text-[#6b7280] font-normal">(supports multiple lines)</span>
+          </label>
+          <textarea
+            id="fieldDetails"
+            rows="3"
+            placeholder="e.g., Epic (+5) CD5% + DMG15%"
+            class="w-full p-3 bg-[#0e1013] text-sm text-white border border-[#262a33] rounded-lg focus:outline-none focus:border-[#4b5563] resize-y"
+          ></textarea>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label for="fieldQuantity" class="block text-xs font-medium text-[#b0b5be] mb-1.5">Quantity</label>
+            <input
+              type="number"
+              id="fieldQuantity"
+              min="1"
+              step="1"
+              value="1"
+              class="w-full h-[38px] px-3 bg-[#0e1013] text-sm text-white border border-[#262a33] rounded-lg focus:outline-none focus:border-[#4b5563]"
+            />
+          </div>
+
+          <div>
+            <label for="fieldZeny" class="block text-xs font-medium text-[#b0b5be] mb-1.5">Zeny (M) *</label>
+            <input
+              type="number"
+              id="fieldZeny"
+              min="0"
+              step="any"
+              required
+              placeholder="1200"
+              class="w-full h-[38px] px-3 bg-[#0e1013] text-sm text-white border border-[#262a33] rounded-lg focus:outline-none focus:border-[#4b5563]"
+            />
+          </div>
+
+          <div>
+            <label for="fieldThb" class="block text-xs font-medium text-[#b0b5be] mb-1.5">THB (฿) *</label>
+            <input
+              type="number"
+              id="fieldThb"
+              min="0"
+              step="any"
+              required
+              placeholder="720"
+              class="w-full h-[38px] px-3 bg-[#0e1013] text-sm text-white border border-[#262a33] rounded-lg focus:outline-none focus:border-[#4b5563]"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="fieldStatus" class="block text-xs font-medium text-[#b0b5be] mb-1.5">Status</label>
+            <select
+              id="fieldStatus"
+              class="custom-select w-full h-[38px] px-3 pr-8 bg-[#0e1013] text-sm text-white border border-[#262a33] rounded-lg focus:outline-none focus:border-[#4b5563]"
+            >
+              <option value="">— (Default / None)</option>
+              <option value="Available">Available</option>
+              <option value="Reserved">Reserved</option>
+              <option value="Sold">Sold</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fieldRemarks" class="block text-xs font-medium text-[#b0b5be] mb-1.5">Remarks (Internal)</label>
+            <input
+              type="text"
+              id="fieldRemarks"
+              placeholder="Optional note..."
+              class="w-full h-[38px] px-3 bg-[#0e1013] text-sm text-white border border-[#262a33] rounded-lg focus:outline-none focus:border-[#4b5563]"
+            />
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="pt-3 border-t border-[#1f2228] flex items-center justify-between gap-3">
+          <button
+            type="button"
+            id="deleteItemBtn"
+            class="px-3.5 py-2 text-xs font-medium text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer"
+          >
+            Delete Item
+          </button>
+
+          <div class="flex items-center gap-2.5 ml-auto">
+            <button
+              type="button"
+              id="cancelModalBtn"
+              class="px-4 py-2 text-xs font-medium text-[#b0b5be] hover:text-white bg-[#1a1d24] hover:bg-[#232730] border border-[#262a33] rounded-lg transition-colors cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 text-xs font-semibold text-[#0b0c0e] bg-white hover:bg-gray-200 rounded-lg transition-colors cursor-pointer"
+            >
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (for Reset / Delete without native confirm()) -->
+  <div
+    id="confirmModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-sm bg-[#13151a] border border-[#262a33] rounded-xl p-6 shadow-2xl">
+      <h3 id="confirmTitle" class="text-base font-semibold text-white">Confirm Action</h3>
+      <p id="confirmMessage" class="mt-2 text-xs text-[#9ca3af] leading-relaxed"></p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button
+          type="button"
+          id="confirmCancelBtn"
+          class="px-3.5 py-2 text-xs font-medium text-[#b0b5be] hover:text-white bg-[#1a1d24] border border-[#262a33] rounded-lg transition-colors cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          id="confirmProceedBtn"
+          class="px-3.5 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 rounded-lg transition-colors cursor-pointer"
+        >
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#181b22] border border-[#2e3440] text-xs font-medium text-white shadow-xl"
+  >
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastText">Copied to clipboard</span>
+  </div>
+
+  <script>
+    /**
+     * Exact 41-item baseline dataset from rcketbnny.xlsx
+     */
+    const DEFAULT_ITEMS = [
+      { id: "S001", category: "Stone", item: "Stacking", details: "Rare (+5)", quantity: 3, zeny: 350, thb: 210, status: "", remarks: "" },
+      { id: "S002", category: "Stone", item: "Blood Rite", details: "Rare (+5)", quantity: 3, zeny: 250, thb: 150, status: "", remarks: "" },
+      { id: "S003", category: "Stone", item: "Fervor", details: "Rare (+5)", quantity: 1, zeny: 150, thb: 90, status: "", remarks: "" },
+      { id: "S004", category: "Stone", item: "Warding", details: "Rare (+5)", quantity: 1, zeny: 150, thb: 90, status: "", remarks: "" },
+      { id: "S005", category: "Stone", item: "Crushing Blow (T)", details: "แปรผัน Rare (+5)", quantity: 1, zeny: 400, thb: 240, status: "", remarks: "" },
+      { id: "S006", category: "Stone", item: "Cleave", details: "Rare (+5)", quantity: 1, zeny: 150, thb: 90, status: "", remarks: "" },
+      { id: "S007", category: "Stone", item: "Cleave (T)", details: "แปรผัน Epic (+5)", quantity: 1, zeny: 1200, thb: 720, status: "", remarks: "" },
+      { id: "S008", category: "Stone", item: "Multi Strike", details: "Rare (+5)", quantity: 1, zeny: 200, thb: 120, status: "", remarks: "" },
+      { id: "S009", category: "Stone", item: "Multi Strike (Lv.7)", details: "Epic (+5) \nCD5% + DMG15%", quantity: 1, zeny: 1200, thb: 720, status: "", remarks: "" },
+      { id: "S010", category: "Stone", item: "Mirage", details: "Epic (+5)", quantity: 1, zeny: 1100, thb: 660, status: "", remarks: "" },
+      { id: "S011", category: "Stone", item: "Rejuvenation", details: "Rare (+5)", quantity: 1, zeny: 230, thb: 138, status: "", remarks: "" },
+      { id: "S012", category: "Stone", item: "Guardian Ward", details: "Rare (+5)", quantity: 1, zeny: 150, thb: 90, status: "", remarks: "" },
+      { id: "S013", category: "Stone", item: "Mending", details: "Rare (+5)", quantity: 1, zeny: 150, thb: 90, status: "", remarks: "" },
+      { id: "E001", category: "Equipment", item: "Imperial Set +7", details: "MDEF", quantity: 1, zeny: 650, thb: 390, status: "", remarks: "" },
+      { id: "E002", category: "Equipment", item: "Agility Gloves +7", details: "CRIT +1 (ออฟทอง)", quantity: 1, zeny: 250, thb: 150, status: "", remarks: "" },
+      { id: "E003", category: "Equipment", item: "Rimeheart Tusk [1]", details: "", quantity: 1, zeny: 650, thb: 390, status: "", remarks: "" },
+      { id: "E004", category: "Equipment", item: "Adamantide [1]", details: "", quantity: 1, zeny: 400, thb: 240, status: "", remarks: "" },
+      { id: "E005", category: "Equipment", item: "Gale Strider Pants +7", details: "", quantity: 1, zeny: 200, thb: 120, status: "", remarks: "" },
+      { id: "E006", category: "Equipment", item: "Ember Grin +7", details: "MDEF24\n+9 VIT DEX INT\n+5 AGI\n-5% Cast", quantity: 1, zeny: 350, thb: 210, status: "", remarks: "" },
+      { id: "E007", category: "Equipment", item: "Warden Shield +9", details: "-10% Medium Size\nMDEF16 Block6 Reduc10", quantity: 1, zeny: 140, thb: 84, status: "", remarks: "" },
+      { id: "E008", category: "Equipment", item: "Bonecrusher +10 [3]", details: "CRI DMG+30% \nMelee +16%\nASPD 6\nCRIT 1 (ออฟทอง)\nINT8 VIT6 LUK6", quantity: 1, zeny: 500, thb: 300, status: "", remarks: "" },
+      { id: "E009", category: "Equipment", item: "Executioner Mask +7", details: "ASPD2 \nCRI DMG +9%", quantity: 1, zeny: 550, thb: 330, status: "", remarks: "" },
+      { id: "E010", category: "Equipment", item: "Devil Horn +7", details: "ASPD2 \nMelee +5%", quantity: 1, zeny: 550, thb: 330, status: "", remarks: "" },
+      { id: "E011", category: "Equipment", item: "Peco [1]", details: "MDEF24 \nMovespeed +9\nINT8 LUK9\nBlock7 Reduc14", quantity: 1, zeny: 1000, thb: 600, status: "", remarks: "" },
+      { id: "E012", category: "Equipment", item: "Stormbrow Cap +10 [1]", details: "หมวกกรมอุตุ", quantity: 1, zeny: 900, thb: 540, status: "", remarks: "" },
+      { id: "F001", category: "Costume", item: "Frost King Horns", details: "", quantity: 1, zeny: 180, thb: 108, status: "", remarks: "" },
+      { id: "F002", category: "Costume", item: "Summer Monk", details: "", quantity: 1, zeny: 600, thb: 360, status: "", remarks: "" },
+      { id: "F003", category: "Costume", item: "Summer Priest", details: "", quantity: 1, zeny: 900, thb: 540, status: "", remarks: "" },
+      { id: "F004", category: "Costume", item: "Moonlit River Wings", details: "", quantity: 1, zeny: 350, thb: 210, status: "", remarks: "" },
+      { id: "C001", category: "Card", item: "Phantom Rider 5*", details: "Boss/MVP +32.5%", quantity: 1, zeny: 50, thb: 30, status: "", remarks: "" },
+      { id: "C002", category: "Card", item: "Lava Salamader 5*", details: "HP+13% SP+13%", quantity: 1, zeny: 50, thb: 30, status: "", remarks: "" },
+      { id: "C003", category: "Card", item: "Thunder Ram 5*", details: "Wind damage -39%", quantity: 1, zeny: 50, thb: 30, status: "", remarks: "" },
+      { id: "C004", category: "Card", item: "Dragonbone Knight 5*", details: "Damage from dragon -26%", quantity: 1, zeny: 50, thb: 30, status: "", remarks: "" },
+      { id: "C005", category: "Card", item: "Mirrorshell Crab 5*", details: "Damage from fish -26%", quantity: 1, zeny: 50, thb: 30, status: "", remarks: "" },
+      { id: "C006", category: "Card", item: "Gargoyle 5*", details: "CRI+6 CRIdamage +13%", quantity: 3, zeny: 50, thb: 30, status: "", remarks: "" },
+      { id: "C007", category: "Card", item: "Inferno Lord 5*", details: "Fire damage -39%", quantity: 1, zeny: 50, thb: 30, status: "", remarks: "" },
+      { id: "C008", category: "Card", item: "Barkrune Bear 5*", details: "Pdmg from brute -19.5%", quantity: 1, zeny: 50, thb: 30, status: "", remarks: "" },
+      { id: "C009", category: "Card", item: "Night Treant Warden 10*", details: "", quantity: 1, zeny: 500, thb: 300, status: "", remarks: "" },
+      { id: "L001", category: "Level Gem", item: "Asura 15 Set", details: "+2 +2 +1", quantity: 1, zeny: 900, thb: 540, status: "", remarks: "" },
+      { id: "L002", category: "Level Gem", item: "Palm 15 Set", details: "+2 +2 +1", quantity: 1, zeny: 400, thb: 240, status: "", remarks: "" },
+      { id: "L003", category: "Level Gem", item: "Spirit 12", details: "+2", quantity: 1, zeny: 500, thb: 300, status: "", remarks: "" }
+    ];
+
+    const STORAGE_KEY = 'rcketbnny_price_list_v1';
+    const RATE = 0.6;
+
+    // Application State
+    let items = [];
+    let searchQuery = '';
+    let selectedCategory = 'ALL';
+    let sortState = { column: null, direction: 'asc' }; // null = original Excel order
+    let editingItemId = null;
+    let confirmCallback = null;
+
+    // DOM Elements
+    const tableBody = document.getElementById('priceTableBody');
+    const emptyState = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const categorySelect = document.getElementById('categorySelect');
+    const itemCountLabel = document.getElementById('itemCountLabel');
+    const copyBankBtn = document.getElementById('copyBankBtn');
+    const addItemBtn = document.getElementById('addItemBtn');
+    const exportCsvBtn = document.getElementById('exportCsvBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // Edit/Add Modal Elements
+    const itemModal = document.getElementById('itemModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const itemForm = document.getElementById('itemForm');
+    const fieldId = document.getElementById('fieldId');
+    const fieldName = document.getElementById('fieldName');
+    const fieldCategory = document.getElementById('fieldCategory');
+    const fieldDetails = document.getElementById('fieldDetails');
+    const fieldQuantity = document.getElementById('fieldQuantity');
+    const fieldZeny = document.getElementById('fieldZeny');
+    const fieldThb = document.getElementById('fieldThb');
+    const fieldStatus = document.getElementById('fieldStatus');
+    const fieldRemarks = document.getElementById('fieldRemarks');
+    const deleteItemBtn = document.getElementById('deleteItemBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+
+    // Confirm Modal Elements
+    const confirmModal = document.getElementById('confirmModal');
+    const confirmTitle = document.getElementById('confirmTitle');
+    const confirmMessage = document.getElementById('confirmMessage');
+    const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+    const confirmProceedBtn = document.getElementById('confirmProceedBtn');
+
+    // Toast
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimeout = null;
+
+    /**
+     * Load items from localStorage or fall back to DEFAULT_ITEMS
+     */
+    function loadItems() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            items = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Failed to load from localStorage:', err);
+      }
+      items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+    }
+
+    /**
+     * Persist current items to localStorage
+     */
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (err) {
+        console.warn('Failed to save to localStorage:', err);
+      }
+    }
+
+    /**
+     * Show sleek toast notification
+     */
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    /**
+     * Escape HTML to prevent XSS
+     */
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * Format numbers with commas cleanly
+     */
+    function formatNumber(num) {
+      const n = Number(num);
+      if (isNaN(n)) return '0';
+      return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    }
+
+    /**
+     * Populate category filter dropdown dynamically
+     */
+    function populateCategories() {
+      const currentVal = categorySelect.value;
+      const baseCategories = ['Stone', 'Equipment', 'Costume', 'Card', 'Level Gem'];
+      const dynamicCategories = [...new Set(items.map(i => i.category))];
+      const allCats = [...new Set([...baseCategories, ...dynamicCategories])];
+
+      categorySelect.innerHTML = `<option value="ALL">All categories (${items.length})</option>`;
+      allCats.forEach(cat => {
+        const count = items.filter(i => i.category === cat).length;
+        if (count > 0) {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = `${cat} (${count})`;
+          categorySelect.appendChild(opt);
+        }
+      });
+
+      if ([...categorySelect.options].some(o => o.value === currentVal)) {
+        categorySelect.value = currentVal;
+      } else {
+        categorySelect.value = 'ALL';
+        selectedCategory = 'ALL';
+      }
+    }
+
+    /**
+     * Format status cell display
+     */
+    function renderStatus(status) {
+      const trimmed = (status || '').trim();
+      if (!trimmed) {
+        return `<span class="text-[#6b7280]">—</span>`;
+      }
+      const lower = trimmed.toLowerCase();
+      if (lower === 'sold') {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-rose-500/15 text-rose-400 border border-rose-500/25">Sold</span>`;
+      }
+      if (lower === 'reserved') {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/25">Reserved</span>`;
+      }
+      if (lower === 'available') {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">Available</span>`;
+      }
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-500/15 text-slate-300 border border-slate-500/25">${escapeHtml(trimmed)}</span>`;
+    }
+
+    /**
+     * Update sort icon states in table header
+     */
+    function updateSortIcons() {
+      document.querySelectorAll('.sort-icon').forEach(icon => {
+        const col = icon.getAttribute('data-col');
+        if (sortState.column === col) {
+          icon.textContent = sortState.direction === 'asc' ? '↑' : '↓';
+          icon.classList.remove('text-[#6b7280]');
+          icon.classList.add('text-white');
+        } else {
+          icon.textContent = '↕';
+          icon.classList.remove('text-white');
+          icon.classList.add('text-[#6b7280]');
+        }
+      });
+    }
+
+    /**
+     * Filter, sort, and render the table rows
+     */
+    function renderTable() {
+      const q = searchQuery.trim().toLowerCase();
+
+      let filtered = items.filter(entry => {
+        const matchesCategory = selectedCategory === 'ALL' || entry.category === selectedCategory;
+        if (!matchesCategory) return false;
+
+        if (!q) return true;
+        return (
+          entry.item.toLowerCase().includes(q) ||
+          (entry.details && entry.details.toLowerCase().includes(q)) ||
+          entry.category.toLowerCase().includes(q) ||
+          entry.id.toLowerCase().includes(q) ||
+          (entry.remarks && entry.remarks.toLowerCase().includes(q))
+        );
+      });
+
+      if (sortState.column) {
+        const dir = sortState.direction === 'asc' ? 1 : -1;
+        filtered = [...filtered].sort((a, b) => {
+          if (sortState.column === 'zeny' || sortState.column === 'thb') {
+            return (Number(a[sortState.column]) - Number(b[sortState.column])) * dir;
+          }
+          const valA = String(a[sortState.column] || '').toLowerCase();
+          const valB = String(b[sortState.column] || '').toLowerCase();
+          return valA.localeCompare(valB, 'th') * dir;
+        });
+      }
+
+      itemCountLabel.textContent = `Showing ${filtered.length} of ${items.length} items`;
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      tableBody.innerHTML = filtered.map(entry => {
+        const isSold = (entry.status || '').trim().toLowerCase() === 'sold';
+        const formattedDetails = entry.details
+          ? escapeHtml(entry.details).replace(/\n/g, '<br>')
+          : '';
+
+        const qtyBadge = Number(entry.quantity) > 1
+          ? `<span class="ml-2 inline-flex items-center px-1.5 py-0.5 text-[11px] font-medium rounded bg-[#1d2028] text-[#b0b5be] border border-[#2a2f3a]">x${Number(entry.quantity)}</span>`
+          : '';
+
+        return `
+          <tr class="hover:bg-[#15171c] transition-colors ${isSold ? 'opacity-55' : ''}">
+            <td class="py-4 pl-5 pr-4 align-middle">
+              <div class="font-semibold text-[14.5px] text-white leading-snug flex flex-wrap items-center">
+                <span class="${isSold ? 'line-through text-gray-400' : ''}">${escapeHtml(entry.item)}</span>
+                ${qtyBadge}
+              </div>
+              ${formattedDetails ? `<div class="mt-0.5 text-[12.5px] text-[#8b929e] leading-relaxed">${formattedDetails}</div>` : ''}
+            </td>
+            <td class="py-4 px-4 align-middle text-[13.5px] text-[#d1d5db]">
+              ${escapeHtml(entry.category)}
+            </td>
+            <td class="py-4 px-4 align-middle text-[14px] font-medium text-white tabular-nums">
+              ${formatNumber(entry.zeny)} M
+            </td>
+            <td class="py-4 px-4 align-middle text-[14px] font-medium text-white tabular-nums">
+              ฿${formatNumber(entry.thb)}
+            </td>
+            <td class="py-4 px-4 align-middle text-[13.5px]">
+              ${renderStatus(entry.status)}
+            </td>
+            <td class="py-4 pl-4 pr-6 align-middle text-right">
+              <button
+                type="button"
+                data-edit-id="${escapeHtml(entry.id)}"
+                class="edit-btn text-[13.5px] font-medium text-[#d1d5db] hover:text-white px-2.5 py-1 rounded-md hover:bg-[#20232b] transition-colors cursor-pointer"
+              >
+                Edit
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Open Edit or Add Modal
+     */
+    function openItemModal(itemId = null) {
+      editingItemId = itemId;
+
+      if (itemId) {
+        const found = items.find(i => i.id === itemId);
+        if (!found) return;
+
+        modalTitle.textContent = 'Edit Item';
+        modalSubtitle.textContent = `Item ID: ${found.id}`;
+        fieldId.value = found.id;
+        fieldName.value = found.item;
+        fieldCategory.value = found.category;
+        fieldDetails.value = found.details || '';
+        fieldQuantity.value = found.quantity || 1;
+        fieldZeny.value = found.zeny;
+        fieldThb.value = found.thb;
+        fieldStatus.value = found.status || '';
+        fieldRemarks.value = found.remarks || '';
+        deleteItemBtn.classList.remove('hidden');
+      } else {
+        const nextNum = items.length + 1;
+        const newId = `NEW${String(nextNum).padStart(3, '0')}`;
+        modalTitle.textContent = 'Add New Item';
+        modalSubtitle.textContent = `New ID: ${newId}`;
+        fieldId.value = newId;
+        fieldName.value = '';
+        fieldCategory.value = selectedCategory !== 'ALL' ? selectedCategory : 'Stone';
+        fieldDetails.value = '';
+        fieldQuantity.value = 1;
+        fieldZeny.value = '';
+        fieldThb.value = '';
+        fieldStatus.value = '';
+        fieldRemarks.value = '';
+        deleteItemBtn.classList.add('hidden');
+      }
+
+      itemModal.classList.remove('hidden');
+      itemModal.classList.add('flex');
+      setTimeout(() => fieldName.focus(), 40);
+    }
+
+    function closeItemModal() {
+      itemModal.classList.add('hidden');
+      itemModal.classList.remove('flex');
+      editingItemId = null;
+    }
+
+    /**
+     * Custom non-blocking confirmation dialog
+     */
+    function openConfirmModal(title, message, onConfirm) {
+      confirmTitle.textContent = title;
+      confirmMessage.textContent = message;
+      confirmCallback = onConfirm;
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    /**
+     * Export current items to CSV
+     */
+    function exportToCsv() {
+      const headers = ['ID', 'Category', 'Item', 'Details', 'Quantity', 'Zeny (M)', 'THB (0.6)', 'Status', 'Remarks'];
+      const rows = items.map(item => [
+        item.id,
+        item.category,
+        item.item,
+        (item.details || '').replace(/\n/g, ' | '),
+        item.quantity || 1,
+        item.zeny,
+        item.thb,
+        item.status || '',
+        item.remarks || ''
+      ]);
+
+      const csvContent = '\uFEFF' + [headers, ...rows]
+        .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'rcketbnny_prices.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Exported CSV file');
+    }
+
+    /**
+     * Copy bank account number to clipboard using fallback-safe execCommand
+     */
+    function copyBankAccount() {
+      const accountNumber = '5742172459';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = accountNumber;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied K-BANK: 5742172459');
+      } catch (err) {
+        showToast('Account: 5742172459');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Event Listeners
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.length > 0) {
+        clearSearchBtn.classList.remove('hidden');
+        clearSearchBtn.classList.add('flex');
+      } else {
+        clearSearchBtn.classList.add('hidden');
+        clearSearchBtn.classList.remove('flex');
+      }
+      renderTable();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      clearSearchBtn.classList.remove('flex');
+      searchInput.focus();
+      renderTable();
+    });
+
+    categorySelect.addEventListener('change', (e) => {
+      selectedCategory = e.target.value;
+      renderTable();
+    });
+
+    // Sortable Column Headers
+    document.querySelectorAll('.sortable-th').forEach(th => {
+      th.addEventListener('click', () => {
+        const col = th.getAttribute('data-sort');
+        if (sortState.column === col) {
+          if (sortState.direction === 'asc') {
+            sortState.direction = 'desc';
+          } else {
+            // Third click returns to default Excel order
+            sortState.column = null;
+            sortState.direction = 'asc';
+          }
+        } else {
+          sortState.column = col;
+          sortState.direction = 'asc';
+        }
+        updateSortIcons();
+        renderTable();
+      });
+    });
+
+    // Table Edit Button Delegation
+    tableBody.addEventListener('click', (e) => {
+      const editBtn = e.target.closest('.edit-btn');
+      if (editBtn) {
+        const id = editBtn.getAttribute('data-edit-id');
+        openItemModal(id);
+      }
+    });
+
+    // Auto-calculate THB when Zeny changes in modal
+    fieldZeny.addEventListener('input', () => {
+      const z = parseFloat(fieldZeny.value);
+      if (!isNaN(z)) {
+        fieldThb.value = Math.round(z * RATE * 100) / 100;
+      } else {
+        fieldThb.value = '';
+      }
+    });
+
+    // Save Edit / Add Form
+    itemForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const updatedEntry = {
+        id: fieldId.value.trim(),
+        item: fieldName.value.trim(),
+        category: fieldCategory.value,
+        details: fieldDetails.value.trim(),
+        quantity: Math.max(1, parseInt(fieldQuantity.value, 10) || 1),
+        zeny: parseFloat(fieldZeny.value) || 0,
+        thb: parseFloat(fieldThb.value) || 0,
+        status: fieldStatus.value,
+        remarks: fieldRemarks.value.trim()
+      };
+
+      if (editingItemId) {
+        const idx = items.findIndex(i => i.id === editingItemId);
+        if (idx !== -1) {
+          items[idx] = updatedEntry;
+          showToast(`Updated "${updatedEntry.item}"`);
+        }
+      } else {
+        items.unshift(updatedEntry);
+        showToast(`Added "${updatedEntry.item}"`);
+      }
+
+      saveItems();
+      populateCategories();
+      renderTable();
+      closeItemModal();
+    });
+
+    // Delete Item inside Modal
+    deleteItemBtn.addEventListener('click', () => {
+      if (!editingItemId) return;
+      const target = items.find(i => i.id === editingItemId);
+      if (!target) return;
+
+      openConfirmModal(
+        'Delete Item',
+        `Are you sure you want to remove "${target.item}" from the price list?`,
+        () => {
+          items = items.filter(i => i.id !== editingItemId);
+          saveItems();
+          populateCategories();
+          renderTable();
+          closeConfirmModal();
+          closeItemModal();
+          showToast(`Deleted "${target.item}"`);
+        }
+      );
+    });
+
+    // Reset to Original Excel Baseline
+    resetBtn.addEventListener('click', () => {
+      openConfirmModal(
+        'Reset to Default Excel Data',
+        'This will restore all 41 original items from rcketbnny.xlsx and discard any custom edits or added items.',
+        () => {
+          items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+          saveItems();
+          sortState = { column: null, direction: 'asc' };
+          updateSortIcons();
+          populateCategories();
+          renderTable();
+          closeConfirmModal();
+          showToast('Restored original 41 items');
+        }
+      );
+    });
+
+    copyBankBtn.addEventListener('click', copyBankAccount);
+    addItemBtn.addEventListener('click', () => openItemModal(null));
+    exportCsvBtn.addEventListener('click', exportToCsv);
+
+    closeModalBtn.addEventListener('click', closeItemModal);
+    cancelModalBtn.addEventListener('click', closeItemModal);
+    itemModal.addEventListener('click', (e) => {
+      if (e.target === itemModal) closeItemModal();
+    });
+
+    confirmCancelBtn.addEventListener('click', closeConfirmModal);
+    confirmProceedBtn.addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') confirmCallback();
+    });
+    confirmModal.addEventListener('click', (e) => {
+      if (e.target === confirmModal) closeConfirmModal();
+    });
+
+    // Close modals on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!confirmModal.classList.contains('hidden')) {
+          closeConfirmModal();
+        } else if (!itemModal.classList.contains('hidden')) {
+          closeItemModal();
+        }
+      }
+    });
+
+    // Initialize Application
+    loadItems();
+    populateCategories();
+    renderTable();
+  </script>
+</body>
+</html>
